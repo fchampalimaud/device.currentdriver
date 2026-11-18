@@ -32,7 +32,7 @@ void hwbp_app_initialize(void)
     uint8_t hwL = HW_MINOR;
     uint8_t hwP = 0;
     uint8_t fwH = 1;
-    uint8_t fwL = 0;
+    uint8_t fwL = 1;
     uint8_t fwP = 0;
 
     /* Start core */
@@ -85,7 +85,7 @@ void output_write(uint8_t channel, uint16_t value)
 uint16_t configured_target(uint8_t channel)
 {
     float voltage = channel ? app_regs.REG_DAC1_VOLTAGE : app_regs.REG_DAC0_VOLTAGE;
-    return (uint16_t)(voltage / 5000.0f * 65535.0f);
+    return (uint16_t)(voltage / 5000.0f * DAC_FULLSCALE);
 }
 
 void output_configure(uint8_t channel, bool preserve_phase)

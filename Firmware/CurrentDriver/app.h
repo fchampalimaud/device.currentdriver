@@ -3,7 +3,13 @@
 #include <avr/io.h>
 
 #define HW_MAJOR 2
-#define HW_MINOR 0
+#define HW_MINOR 1
+
+#if HW_MAJOR == 1
+#define DAC_FULLSCALE 65535 // 16-bit resolution
+#else
+#define DAC_FULLSCALE 32767 // 15-bit resolution
+#endif
 
 /************************************************************************/
 /* Enable the interrupts                                                */
