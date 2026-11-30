@@ -3,8 +3,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/harp-tech/protocol/refs/heads/main/schema/device.json
 device: CurrentDriver
 whoAmI: 1282
-firmwareVersion: "1.0"
-hardwareTargets: "2.0"
+firmwareVersion: "1.1"
+hardwareTargets: "2.1"
 registers:
   DigitalInputState:
     address: 32
@@ -50,22 +50,22 @@ registers:
     access: Write
     minValue: 0
     maxValue: 500
-    description: Configuration of current to drive LED 0 [0:1000] mA
+    description: Configuration of current to drive LED 0 [0:500] mA
   Led1Current:
     <<: *ledCurrent
     address: 41
-    description: Configuration of current to drive LED 1 [0:1000] mA
+    description: Configuration of current to drive LED 1 [0:500] mA
   Led0MaxCurrent: &ledMaxCurrent
     address: 42
     type: Float
     access: Write
     minValue: 0
     maxValue: 500
-    description: Configuration of current to drive LED 0 [0:1000] mA
+    description: Configuration of current to drive LED 0 [0:500] mA
   Led1MaxCurrent:
     <<: *ledMaxCurrent
     address: 43
-    description: Configuration of current to drive LED 1 [0:1000] mA
+    description: Configuration of current to drive LED 1 [0:500] mA
   Dac0Voltage: &dacVoltage
     address: 44
     type: Float
